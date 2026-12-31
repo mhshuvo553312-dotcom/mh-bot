@@ -1,6 +1,8 @@
 import logging
 import time
 import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
@@ -11,6 +13,19 @@ ADMINS = "1. @Hridoy_420x\n2. @hdshuvo1209"
 
 logging.basicConfig(level=logging.INFO)
 last_reply = {}
+
+# Render কে জাগায় রাখার জন্য ছোট ওয়েবসাইট
+def keep_alive():
+    port = int(os.environ.get("PORT", 10000))
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"MH BOT is alive!")
+        def log_message(self, *a): pass
+    HTTPServer(("0.0.0.0", port), H).serve_forever()
+
+threading.Thread(target=keep_alive, daemon=True).start()
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("আসসালামু আলাইকুম! ❤️\nMH AUTO REPLY BOT-এ আপনাকে স্বাগতম।\n\nআমাদের সঙ্গে থাকার জন্য ধন্যবাদ।\nসব কমান্ড জানতে /help লিখুন।")

@@ -4,7 +4,7 @@ import os
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
-TOKEN = TOKEN = os.getenv("TOKEN")
+TOKEN = os.getenv("TOKEN")
 
 YOUTUBE = "https://youtube.com/@cybercarebd24"
 CHANNEL = "https://t.me/mhall4321"

@@ -5,11 +5,9 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
 TOKEN = os.getenv("TOKEN")
-
 YOUTUBE = "https://youtube.com/@cybercarebd24"
 CHANNEL = "https://t.me/mhall4321"
-ADMINS = """1. @Hridoy_420x
-2. @hdshuvo1209"""
+ADMINS = "1. @Hridoy_420x\n2. @hdshuvo1209"
 
 logging.basicConfig(level=logging.INFO)
 last_reply = {}
